@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Felices 23 meses, mi amor</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: royalblue;
+            margin: 0;
+            padding: 2rem;
+            color: #333;
+            min-height: 100vh;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 2rem;
+            animation: fadeInDown 1s ease;
+        }
+
+        h1 {
+            font-size: 2rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            color: white;
+        }
+
+        .subtitle {
+            font-size: 1rem;
+            opacity: 0.8;
+            margin-bottom: 0.25rem;
+            color: white;
+        }
+
+        .author {
+            font-size: 0.9rem;
+            opacity: 0.6;
+            color: white;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+
+        .card {
+            background: #fff;
+            border-radius: 12px;
+            padding: 1rem;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s, opacity 0.5s ease;
+            opacity: 0;
+            transform: scale(0.9);
+            pointer-events: none;
+        }
+
+        .card.visible {
+            opacity: 1;
+            transform: scale(1);
+            pointer-events: auto;
+        }
+
+        .card:hover {
+            transform: scale(1.05);
+        }
+
+        .card h3 {
+            margin: 0;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        .card ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            line-height: 1.5;
+        }
+
+        .final-card {
+            margin-top: 2rem;
+            text-align: center;
+            background: #fff;
+            padding: 2rem;
+            border-radius: 16px;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+            opacity: 0;
+            transition: opacity 1s ease;
+        }
+
+        .final-card.visible {
+            opacity: 1;
+        }
+
+        .final-text {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        footer {
+            margin-top: 2rem;
+            text-align: center;
+            font-size: 0.8rem;
+            opacity: 0.6;
+            color: white;
+        }
+
+        /* Animaciones */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .video-card {
+            text-align: center;
+        }
+
+        .video-card h3 {
+            margin-bottom: 1rem;
+            color: #333;
+        }
+
+        .video-container {
+            display: flex;
+            justify-content: center;
+        }
+
+        .video-container video {
+            width: 100%;
+            max-width: 500px;
+            border-radius: 12px;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 10px;
+        }
+
+        .gallery img,
+        .gallery video {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .gallery img:hover,
+        .gallery video:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        /* 📱 Ajustes para móviles */
+        @media (max-width: 768px) {
+            body {
+                padding: 1rem;
+            }
+
+            h1 {
+                font-size: 1.5rem;
+            }
+
+            .subtitle {
+                font-size: 0.9rem;
+            }
+
+            .author {
+                font-size: 0.8rem;
+            }
+
+            .gallery {
+                grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+                gap: 8px;
+            }
+
+            .gallery img,
+            .gallery video {
+                height: 150px;
+            }
+
+            .final-text {
+                font-size: 1.2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 1.2rem;
+            }
+
+            .subtitle {
+                font-size: 0.8rem;
+            }
+
+            .author {
+                font-size: 0.7rem;
+            }
+
+            .gallery {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .gallery img,
+            .gallery video {
+                height: 120px;
+            }
+
+            .video-container video {
+                max-width: 100%;
+                height: auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>Felices 23 meses, mi amor ❤️</h1>
+        <p class="subtitle">Para ti, con todo mi corazón.</p>
+        <p class="author">— KirbyRetr0, para Nooi Canicuula</p>
+    </header>
+
+    <section class="grid">
+        <div class="card">
+            <ul>
+                <li>En el mapa de tu vida, mi amor,</li>
+                <li>yo no fui un destino fijo.</li>
+                <li>Fui un stream que llegó,</li>
+                <li>un directo inesperado, un ping sin aviso.</li>
+            </ul>
+        </div>
+        <audio id="bg-music" loop>
+            <source src="cancion.mp3" type="audio/mpeg">
+            Tu navegador no soporta audio HTML5.
+        </audio>
+        <div class="card">
+            <ul>
+                <li>Tú analizas data de un mundo de hambre,</li>
+                <li>de pedidos y entregas que corren sin pausa.</li>
+                <li>Y yo, que vengo de un game donde la vida se arriesga,</li>
+                <li>headshots en Valorant para ganar, no por una causa.</li>
+            </ul>
+        </div>
+        <div class="card">
+            <ul>
+                <li>Tú sabes de incentivos, de tarifa de lluvia</li>
+                <li>para que el hambre nunca espere.</li>
+                <li>Y yo, por ti, cruzaría un mar y una tierra,</li>
+                <li>para que este amor nunca muera.</li>
+            </ul>
+        </div>
+        <div class="card">
+            <ul>
+                <li>No importa la distancia, el ping o el lag,</li>
+                <li>nuestros servidores siempre están conectados.</li>
+                <li>De Colombia a El Salvador, no hay firewall que nos separe,</li>
+                <li>cuando los datos del amor están programados.</li>
+            </ul>
+        </div>
+        <div class="card">
+            <ul>
+                <li>En este dashboard de nuestra historia,</li>
+                <li>no necesito gráficos para saber que te amo.</li>
+                <li>Eres mi insight, mi única variable,</li>
+                <li>el algoritmo que le da sentido a mi vida.</li>
+            </ul>
+        </div>
+        <br><br>
+    </section>
+    <div class="card video-card">
+        <h3>Una play que lo empezo todo 🩵🎞️</h3>
+        <div class="video-container">
+            <video controls muted autoplay>
+                <source src="video.mp4" type="video/mp4">
+                Tu navegador no soporta videos HTML5.
+            </video>
+        </div>
+    </div>
+    <br><br>
+
+    <!-- Card Galería 1 -->
+    <div class="card gallery-card">
+        <h3>Nuestros momentos 📸💖</h3>
+        <div class="gallery">
+            <img src="1.jpg" alt="Foto 1">
+            <img src="2.jpg" alt="Foto 2">
+            <img src="3.jpg" alt="Foto 3">
+            <img src="4.jpg" alt="Foto 4">
+            <img src="5.jpg" alt="Foto 5">
+        </div>
+    </div>
+
+    <!-- Card Galería 2 -->
+    <div class="card gallery-card">
+        <div class="gallery">
+            <img src="6.jpg" alt="Foto 6">
+            <img src="7.jpg" alt="Foto 7">
+            <img src="8.jpg" alt="Foto 8">
+            <img src="9.jpg" alt="Foto 9">
+            <img src="10.jpg" alt="Foto 10">
+        </div>
+    </div>
+
+
+    <section class="final-card">
+        <p class="final-text">Felices 23 meses, mi osita.</p>
+    </section>
+
+    <footer>Hecho con ❤️ y código.</footer>
+
+    <script>
+        const cards = document.querySelectorAll('.card');
+        const finalCard = document.querySelector('.final-card');
+        const music = document.getElementById('bg-music');
+        let index = 0;
+        let musicStarted = false;
+
+        function showNextCard() {
+            if (!musicStarted) {
+                music.play();
+                musicStarted = true;
+            }
+
+            if (index < cards.length) {
+                cards[index].classList.add('visible');
+                index++;
+            } else {
+                finalCard.classList.add('visible');
+                document.body.removeEventListener('click', showNextCard);
+            }
+        }
+
+        document.body.addEventListener('click', showNextCard);
+
+    </script>
+</body>
+
+</html>
